@@ -1,0 +1,20 @@
+@startuml api-classes
+
+skinparam class {
+    BackgroundColor<< Drupal >> #0678BE
+    BorderColor<< Drupal >> #FFFFFF
+    FontColor<< Drupal >> #FFFFFF
+    ClassStereotypeFontColor<< Drupal >> #FFFFFF
+}
+
+class Term
+
+interface ModelInterface
+interface ArrayAccess
+class ModelCommon
+
+Term <|-- ModelInterface
+Term o-- ModelCommon
+ModelCommon <|-- ArrayAccess
+
+@enduml

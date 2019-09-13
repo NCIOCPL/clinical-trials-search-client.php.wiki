@@ -21,7 +21,7 @@ The library uses [PSR-4 compliant namespaces](https://www.php-fig.org/psr/psr-4/
 
 * `lib` Contains the API classes and their interfaces.
 * `lib\Model` Put all models in here.
-* `SwggerGenerated` Code files created by the Swagger Codegen tool which have not been modified
+* `SwaggerGenerated` Code files created by the Swagger Codegen tool which have not been modified
                     (and should not be).
 * `test` Unit tests
 
@@ -29,7 +29,29 @@ The library uses [PSR-4 compliant namespaces](https://www.php-fig.org/psr/psr-4/
 
 **API**
 
-Each API class has a corresponding Interface class.  (e.g. `TermsApi` implements `TermsApiInterface`)
+All API classes are in the root `NCIOCPL\ClinicalTrialSearch` namespace and implements
+a corresponding Interface class.  (e.g. `TermsApi` implements `TermsApiInterface`.)
+
+The API classes also contain code for asynchronous calls. This code was generated
+by the Swagger Codegen tool and has not been updated to return data objects.
 
 [[/images/diagrams/api-classes.png|API classes]]
 
+**Models**
+
+All models are in the `NCIOCPL\ClinicalTrialSearch\Model` namespace.
+Each model implements the generated
+`NCIOCPL\ClinicalTrialSearch\SwaggerGenerated\Model\ModelInterface` interface.
+Models also extend the `ModelCommon` class which implements the required
+`ArrayAccess` interface and also provides support for getter/setter methods
+and properties.
+
+[[/images/diagrams/model-classes.png|Model classes]]
+
+Because the original swagger document does not include model metadata
+additional models must be implemented manually. The general steps are
+to copy the `Skeleton.php` file and update metadata variables to set the
+values used by the deserializer.
+
+See the [model creation instructions](Create-a-model-class.md) instructions for
+further details.
