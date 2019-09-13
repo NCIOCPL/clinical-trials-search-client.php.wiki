@@ -23,6 +23,7 @@ So for a document such as this:
 ```
 
 These properties would exist
+
 PHP Name | JSON name | type
 --- | --- | ---
 TermKey | term_key | string
