@@ -53,5 +53,5 @@ additional models must be implemented manually. The general steps are
 to copy the `Skeleton.php` file and update metadata variables to set the
 values used by the deserializer.
 
-See the [model creation instructions](Create-a-model-class.md) instructions for
+See the [model creation instructions](Create-a-model-class) instructions for
 further details.
