@@ -1,0 +1,73 @@
+@startuml api-classes
+
+skinparam class {
+    BackgroundColor<< Drupal >> #0678BE
+    BorderColor<< Drupal >> #FFFFFF
+    FontColor<< Drupal >> #FFFFFF
+    ClassStereotypeFontColor<< Drupal >> #FFFFFF
+}
+
+package "Clinical Trials" {
+    interface ClinicalTrialsApiInterface {
+        getTrialById()
+        searchTrialsByGet()
+        searchTrialsByPost()
+    }
+
+    ClinicalTrialsApi <|-- ClinicalTrialsApiInterface
+
+    class ClinicalTrialsApi {
+        getTrialById()
+        searchTrialsByGet()
+        searchTrialsByPost()
+    }
+}
+
+
+package Diseases {
+    interface DiseasesApiInterface {
+        searchDiseasesByGet()
+        searchDiseasesByPost()
+    }
+
+    DiseasesApi <|-- DiseasesApiInterface
+
+    class DiseasesApi {
+        searchDiseasesByGet()
+        searchDiseasesByPost()
+    }
+}
+
+
+
+package Interventions {
+    interface InterventionsApiInterface {
+        searchInterventionsByGet()
+        searchInterventionsByPost()
+    }
+
+    InterventionsApi <|-- InterventionsApiInterface
+
+    class InterventionsApi {
+        searchInterventionsByGet()
+        searchInterventionsByPost()
+    }
+}
+
+package Terms {
+    interface TermsApiInterface {
+        Term getTermByTermKey()
+        searchTermsByGet()
+        searchTermsByPostWithHttpInfo()
+    }
+
+    TermsApi <|-- TermsApiInterface
+
+    class TermsApi {
+        Term getTermByTermKey()
+        searchTermsByGet()
+        searchTermsByPostWithHttpInfo()
+    }
+}
+
+@enduml
