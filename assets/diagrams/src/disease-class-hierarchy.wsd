@@ -1,0 +1,36 @@
+@startuml
+
+skinparam class {
+    BackgroundColor<< Drupal >> #0678BE
+    BorderColor<< Drupal >> #FFFFFF
+    FontColor<< Drupal >> #FFFFFF
+    ClassStereotypeFontColor<< Drupal >> #FFFFFF
+}
+
+class Disease {
+    Name : String
+    Codes : String[]
+    AncestorIDs : String[]
+    ParentID : String[]
+    Type : String[]
+    getName() : String
+    getCodes() : String[]
+    getAncestorIDs() : String[]
+    getParentID() : String[]
+    getType() : String[]
+    setName($value: String) : void
+    setCodes($value: String[]) : void
+    setAncestorIDs($value: String[]) : void
+    setParentID($value: String[]) : void
+    setType($value: String[]) : void
+}
+
+interface ModelInterface
+interface ArrayAccess
+class ModelCommon
+
+Disease <|-- ModelInterface
+Disease o-- ModelCommon
+ModelCommon <|-- ArrayAccess
+
+@enduml

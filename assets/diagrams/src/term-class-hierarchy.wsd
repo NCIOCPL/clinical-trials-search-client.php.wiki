@@ -1,0 +1,33 @@
+@startuml
+
+skinparam class {
+    BackgroundColor<< Drupal >> #0678BE
+    BorderColor<< Drupal >> #FFFFFF
+    FontColor<< Drupal >> #FFFFFF
+    ClassStereotypeFontColor<< Drupal >> #FFFFFF
+}
+
+class Term {
+    TermKey : String
+    Term : String
+    TermType : String
+    Codes : String [ ]
+    getTermKey() : String
+    getTerm() : String
+    getTermType() : String
+    getCodes() : String [ ]
+    setTermKey() : void
+    setTerm() : void
+    setTermType() : void
+    setCodes() : void
+}
+
+interface ModelInterface
+interface ArrayAccess
+class ModelCommon
+
+Term <|-- ModelInterface
+Term o-- ModelCommon
+ModelCommon <|-- ArrayAccess
+
+@enduml

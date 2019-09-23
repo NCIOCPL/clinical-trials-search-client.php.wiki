@@ -1,4 +1,4 @@
-@startuml api-classes
+@startuml
 
 skinparam class {
     BackgroundColor<< Drupal >> #0678BE
@@ -7,11 +7,23 @@ skinparam class {
     ClassStereotypeFontColor<< Drupal >> #FFFFFF
 }
 
-class Term
+class Term {
+    TermKey : String
+    Term : String
+    TermType : String
+    Codes : String [ ]
+}
 
 interface ModelInterface
+
 interface ArrayAccess
-class ModelCommon
+
+class ModelCommon {
+    -container : mixed [ ]
+    +__call($name : String, $arguments array) : mixed
+    +__get($name) : mixed
+    +__set($name : String, $value : mixed) : void
+}
 
 Term <|-- ModelInterface
 Term o-- ModelCommon

@@ -1,4 +1,4 @@
-@startuml api-classes
+@startuml
 
 skinparam class {
     BackgroundColor<< Drupal >> #0678BE
@@ -9,64 +9,64 @@ skinparam class {
 
 package "Clinical Trials" {
     interface ClinicalTrialsApiInterface {
-        getTrialById()
-        searchTrialsByGet()
-        searchTrialsByPost()
+        +getTrialById($id) : ClinicalTrial
+        ' searchTrialsByGet()
+        ' searchTrialsByPost()
     }
 
     ClinicalTrialsApi <|-- ClinicalTrialsApiInterface
 
     class ClinicalTrialsApi {
-        getTrialById()
-        searchTrialsByGet()
-        searchTrialsByPost()
+        +getTrialById($id) : ClinicalTrial
+        ' searchTrialsByGet()
+        ' searchTrialsByPost()
     }
 }
 
 
 package Diseases {
     interface DiseasesApiInterface {
-        searchDiseasesByGet()
-        searchDiseasesByPost()
+        ' searchDiseasesByGet()
+        +searchDiseasesByPost($searchDoc)
     }
 
     DiseasesApi <|-- DiseasesApiInterface
 
     class DiseasesApi {
-        searchDiseasesByGet()
-        searchDiseasesByPost()
+        ' searchDiseasesByGet()
+        +searchDiseasesByPost($searchDoc)
     }
 }
 
 
-
-package Interventions {
-    interface InterventionsApiInterface {
-        searchInterventionsByGet()
-        searchInterventionsByPost()
-    }
-
-    InterventionsApi <|-- InterventionsApiInterface
-
-    class InterventionsApi {
-        searchInterventionsByGet()
-        searchInterventionsByPost()
-    }
-}
+' The Interventions API client is not implemented.
+' package Interventions {
+'     interface InterventionsApiInterface {
+'         +searchInterventionsByGet()
+'         +searchInterventionsByPost()
+'     }
+' 
+'     InterventionsApi <|-- InterventionsApiInterface
+' 
+'     class InterventionsApi {
+'         +searchInterventionsByGet()
+'         +searchInterventionsByPost()
+'     }
+' }
 
 package Terms {
     interface TermsApiInterface {
-        Term getTermByTermKey()
-        searchTermsByGet()
-        searchTermsByPostWithHttpInfo()
+        +Term getTermByTermKey()
+        'searchTermsByGet()
+        +searchTermsByPostWithHttpInfo()
     }
 
     TermsApi <|-- TermsApiInterface
 
     class TermsApi {
-        Term getTermByTermKey()
-        searchTermsByGet()
-        searchTermsByPostWithHttpInfo()
+        +Term getTermByTermKey()
+        'searchTermsByGet()
+        +searchTermsByPostWithHttpInfo()
     }
 }
 

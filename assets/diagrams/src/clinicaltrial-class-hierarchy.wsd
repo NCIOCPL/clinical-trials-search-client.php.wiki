@@ -1,0 +1,135 @@
+@startuml
+
+skinparam class {
+    BackgroundColor<< Drupal >> #0678BE
+    BorderColor<< Drupal >> #FFFFFF
+    FontColor<< Drupal >> #FFFFFF
+    ClassStereotypeFontColor<< Drupal >> #FFFFFF
+}
+
+class ClinicalTrial {
+    NCIID : String
+    NCTID : String
+    ProtocolID : String
+    CCRID : String
+    CTEPID : String
+    DCPID : String
+    OtherTrialIDs : OtherId[]
+    TrialPhase : Phase
+    BriefTitle : String
+    OfficialTitle : String
+    BriefSummary : String
+    DetailedDescription : String
+    EligibilityInfo : EligibilityInformation
+    PrimaryPurpose : PrimaryPurposeInformation
+    CurrentTrialStatus : String
+    LeadOrganizationName : String
+    Collaborators : Collaborator[ ]
+    PrincipalInvestigator : String
+    CentralContact : CentralContactInformation
+    Sites : StudySite[ ]
+}
+
+' Immediate children of ClinicalTrial
+
+class OtherId {
+    Name : String
+    Value : String
+}
+
+class Phase {
+    PhaseNumber : String
+    PhaseOtherText : String
+    PhaseAdditionalQualifierCode : String
+}
+
+class EligibilityInformation {
+    StructuredCriteria : StructuredCriteriaInformation
+    UnstructuredCriteria : UnstructuredCriterion [ ]
+}
+
+class PrimaryPurposeInformation {
+    Code : String
+    OtherText : String
+    AdditionalQualifierCode : String
+}
+
+class Collaborator {
+    Name : String
+    FunctionalRole : String
+    Status : String
+}
+
+class CentralContactInformation {
+    Email : String
+    Name : String
+    Phone : String
+    Type : String
+}
+
+class StudySite {
+    AddressLine1 : String
+    AddressLine2 : String
+    PostalCode : String
+    Coordinates : GeoLocation
+    City : String
+    StateOrProvinceAbbreviation : String
+    Country : String
+    IsVA : Boolean
+    Name : String
+    Family : String
+    OrgToFamilyRelationship : String
+    OrgEmail : String
+    OrgFax : String
+    OrgPhone : String
+    OrgTTY : String
+    ContactEmail : String
+    ContactName : String
+    ContactPhone : String
+    RecruitmentStatus : String
+    LocalSiteIdentifier : String
+}
+
+ClinicalTrial "1" *-- "many" OtherId : contains
+ClinicalTrial "1" *-- "1" Phase : contains
+ClinicalTrial "1" *-- "1" EligibilityInformation : contains
+ClinicalTrial "1" *-- "1" PrimaryPurposeInformation : contains
+ClinicalTrial "1" *-- "many" Collaborator : contains
+ClinicalTrial "1" *-- "1" CentralContactInformation : contains
+ClinicalTrial "1" *-- "many" StudySite : contains
+
+
+' Children of EligibilityInformation
+
+class StructuredCriteriaInformation {
+    Gender : String
+    MaxAgeStr : String
+    MaxAgeInt : Integer
+    MaxAgeUnits : String
+    MinAgeStr : String
+    MinAgeInt : Integer
+    MinAgeUnits : String
+}
+
+class UnstructuredCriterion {
+    IsInclusionCriterion : Boolean
+    Description : String
+}
+
+EligibilityInformation "1" *-- "1" StructuredCriteriaInformation : contains
+EligibilityInformation "1" *-- "many" UnstructuredCriterion : contains
+
+
+' Children of StudySite
+
+class GeoLocation {
+    Latitude : Float
+    Longitude : Float
+}
+
+StudySite "1" *-- "1" GeoLocation : contains
+
+
+
+
+@enduml
