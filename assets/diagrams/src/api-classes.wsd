@@ -11,7 +11,7 @@ package "Clinical Trials" {
     interface ClinicalTrialsApiInterface {
         +getTrialById($id) : ClinicalTrial
         ' searchTrialsByGet()
-        ' searchTrialsByPost()
+        +searchTrialsByPost($searchDoc)
     }
 
     ClinicalTrialsApi <|-- ClinicalTrialsApiInterface
@@ -19,7 +19,7 @@ package "Clinical Trials" {
     class ClinicalTrialsApi {
         +getTrialById($id) : ClinicalTrial
         ' searchTrialsByGet()
-        ' searchTrialsByPost()
+        +searchTrialsByPost($searchDoc)
     }
 }
 

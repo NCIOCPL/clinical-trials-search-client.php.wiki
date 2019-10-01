@@ -17,7 +17,15 @@ Extends `ClinicalTrialsApiInterface`.
 
 * `getTrialById($id)` - Gets a single trial by trial ID.
 * `searchTrialsByGet` - Uses a GET request to retrieve a list of matching trials. **NOT PRESENTLY IMPLEMENTED!!**
-* `searchTrialsByPost` - Uses a POST request to retrieve a list of matching trials. **NOT PRESENTLY IMPLEMENTED!!**
+* `searchTrialsByPost($searchDoc)` - Searches for a list of trials matching criteria specified in a JSON document.
+                        Reference the [API Search Trials by POST documentation](https://clinicaltrialsapi.cancer.gov/#!/Clinical45trials/searchTrialsByPost) for a list of criteria names.
+                            The search document takes the form
+    ```JSON
+    {
+        "name1":"value1",
+        "name2":"value2"
+    }
+    ```
 
 ## DiseasesApi
 
@@ -27,7 +35,7 @@ Extends `DiseasesApiInterface`.
 
 * `searchDiseasesByGet` - Uses a GET request to retrieve a list of matching trials. **NOT PRESENTLY IMPLEMENTED!!**
 * `searchDiseasesByPost($searchDocument)` - Searches for a list of diseases matching criteria specified in a JSON document. Reference the [API
-                            searchDiseasesByGet documentation](https://clinicaltrialsapi.cancer.gov/#!/Diseases/searchDiseasesByGet) for a list of criteria names.
+                            Search Diseases by Get documentation](https://clinicaltrialsapi.cancer.gov/#!/Diseases/searchDiseasesByGet) for a list of criteria names.
                             The search document takes the form
     ```JSON
     {
